@@ -12,6 +12,14 @@ export default function ItineraryPage() {
   const rows = getDayRows(day, getGroupForParticipant(participantId))
   const lastIndex = DAYS.length - 1
 
+
+  // Bottom pager navigation; keep the rocket selector in sync.
+  const goToDay = (index) => {
+    if (index < 0 || index > lastIndex) return
+    setSelectedIndex(index)
+    window.scrollTo({ top: 0 })
+  }
+
   return (
     <main className="itinerary">
       <header className="itinerary-top">
@@ -98,6 +106,30 @@ export default function ItineraryPage() {
           )}
         </ol>
       </section>
+
+      <nav className="day-pager" aria-label="Previous and next day">
+        <button
+          type="button"
+          className="day-pager-btn"
+          aria-label="Previous day"
+          disabled={selectedIndex === 0}
+          onClick={() => goToDay(selectedIndex - 1)}
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <span className="day-pager-status" aria-live="polite">
+          Day {day.num} of {DAYS.length}
+        </span>
+        <button
+          type="button"
+          className="day-pager-btn"
+          aria-label="Next day"
+          disabled={selectedIndex === lastIndex}
+          onClick={() => goToDay(selectedIndex + 1)}
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+      </nav>
     </main>
   )
 }

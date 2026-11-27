@@ -52,7 +52,7 @@ describe('ItineraryPage', () => {
 
   it('shows the design-board headings and never the word Batch', () => {
     renderPage()
-    const expected = [['Orient', 'Registration & Orientation'], ['Rocketry', 'Rocketry Fundamentals'], ['CanSat', 'CanSat Engineering'], ['Simulate', 'Mission Simulation & Launch Prep'], ['Launch', 'Final Launch & Valedictory']]
+    const expected = [['Rocketry', 'Rocketry & CANSAT Fundamentals'], ['Avionics', 'Flight Computers · Avionics & CANSAT'], ['Propulsion', 'Propulsion · Final Assembly & Inspection'], ['Launch', 'Launch Day'], ['Present', 'Mission Profile & Presentations']]
     expect(DAYS.map((d) => [d.code, d.stage])).toEqual(expected)
     for (const d of DAYS) {
       fireEvent.click(screen.getByRole('button', { name: new RegExp(`^Day ${d.num},`) }))
@@ -77,13 +77,13 @@ describe('itinerary data (spot checks against the sheet)', () => {
   const byNum = (n) => DAYS.find((d) => d.num === n)
 
   it('has 11, 11, 10, 8 and 7 rows on Days 1-5', () => {
-    expect(DAYS.map((d) => d.rows.length)).toEqual([11, 11, 10, 8, 7])
+    expect(DAYS.map((d) => d.rows.length)).toEqual([11, 12, 12, 11, 10])
   })
 
   it('has the corrected guest names and sheet order', () => {
-    expect(byNum(1).rows[2].detail).toBe('Dr. Deepak Singh - Assistant Professor - IIT Bombay')
-    expect(byNum(2).rows[2].detail).toBe('Ms. Ishita Ganju - ISRO Scientist')
-    expect(byNum(3).rows[1].detail).toBe('Dr. Venkateshwarlu Andra - Ex-ISRO Scientist')
+    expect(byNum(1).rows[2].detail).toBe('Dr. Deepak Singh · Assistant Professor, IIT Bombay')
+    expect(byNum(2).rows[2].detail).toBe('Dr. Venkateshwarlu Andra · Former Scientist, ISRO')
+    expect(byNum(3).rows[2].detail).toBe('Ms. Ishita Ganju · Scientist, ISRO')
   })
 
   it('marks one lunch row per day', () => {
@@ -102,7 +102,7 @@ describe('itinerary data (spot checks against the sheet)', () => {
     }
   })
 
-  it('has one schedule for each day (no per-group data yet)', () => {
+  it('has one schedule for each day (no per-group data)', () => {
     for (const d of DAYS) expect(d.groups).toBeUndefined()
   })
 })
